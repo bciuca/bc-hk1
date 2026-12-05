@@ -1,0 +1,21 @@
+BC-HK1 Rev I — prototype quotation
+70.00 × 70.00 mm routed outline with four R4.00 mm exterior corners and a 6.25 mm
+left-edge antenna notch.
+Four Ø3.2 mm NPTH mounting holes on a 62 × 62 mm pattern. XY origin is the
+lower-left corner of the board bounding box. Use the supplied profile, PTH/NPTH drills and slots.
+Finished 1.60 mm FR-4, JLC04161H-7628, four layers, 1 oz outside, 0.5 oz
+inside, 0.2104 mm nominal outer-layer dielectric to the adjacent plane.
+Layer order: F.Cu, In1.Cu (ground), In2.Cu, B.Cu. Green solder mask,
+white legend both sides, ENIG. Quote lead-free HASL separately as an option.
+Standard stackup without a paid TDR coupon. Electrically test every board
+against the enclosed IPC-D-356. Preserve the all-layer PoE isolation keepout.
+Standard tented vias, including B-side tenting of U6/U7 exposed-pad holes.
+Use the supplied windowed paste apertures. No filled or capped vias required.
+Keep J4, J5, J6 empty. All 14 header holes must remain open and solderable.
+Keep the module antenna keepout clear. J1 and J2 overhang the edge by 2.00 mm
+nominal. Keep panel tabs and rails clear of those connector bodies.
+Economic PCBA: populate 112 SMT components on the top only. J1, J2 and U2
+are through-hole manual operations. ANT1 mates to J3 after soldering.
+Owner supplies and installs J1, J2, U2 and ANT1. Exclude all four from the quote.
+Confirm stencil registration, polarity, pin 1 and part availability before build.
+Fit both J7 and J8 on top, keyed the same way, with the cable openings facing upward.

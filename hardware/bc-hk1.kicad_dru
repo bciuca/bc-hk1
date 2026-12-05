@@ -1,0 +1,17 @@
+(version 1)
+
+(rule "General hole-to-copper spacing"
+  (condition "!(A.memberOfFootprint('J2') && B.memberOfFootprint('J2') && A.Type == 'Pad' && B.Type == 'Pad')")
+  (constraint hole_clearance (min 0.25mm)))
+
+(rule "PoE primary to secondary copper"
+  (condition "(A.NetName == 'PD_POS' || A.NetName == 'PD_NEG') && B.NetName != 'PD_POS' && B.NetName != 'PD_NEG' && B.NetName != '/100BASE-TX Ethernet/ETH_SHIELD'")
+  (constraint clearance (min 3.05mm)))
+
+(rule "Floating Ethernet shield clearance"
+  (condition "A.NetName == '/100BASE-TX Ethernet/ETH_SHIELD'")
+  (constraint clearance (min 0.60mm)))
+
+(rule "PoE primary to floating Ethernet shield"
+  (condition "(A.NetName == 'PD_POS' || A.NetName == 'PD_NEG') && B.NetName == '/100BASE-TX Ethernet/ETH_SHIELD'")
+  (constraint clearance (min 0.90mm)))

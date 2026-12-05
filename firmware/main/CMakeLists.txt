@@ -1,0 +1,32 @@
+idf_component_register(
+    SRCS
+        "app_main.c"
+        "stage_ui.c"
+        "stage_power.c"
+        "stage_eth.c"
+        "stage_wifi.c"
+        "stage_ble.c"
+        "stage_rf.c"
+        "stage_qwiic.c"
+        "stage_stress.c"
+    INCLUDE_DIRS "."
+    PRIV_REQUIRES
+        console
+        driver
+        esp_driver_gpio
+        esp_driver_i2c
+        esp_driver_spi
+        esp_driver_usb_serial_jtag
+        esp_eth
+        esp_event
+        esp_hw_support
+        esp_netif
+        esp_system
+        esp_timer
+        esp_wifi
+        bt
+        lwip
+        nvs_flash
+        spi_flash
+        espressif__mdns
+)
