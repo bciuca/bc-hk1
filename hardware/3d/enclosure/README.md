@@ -2,7 +2,7 @@
 
 [SolidCraft assembly](bc-hk1.sc) · [Base STL](base.stl) · [Nut-slot lid STL](lid.stl) · [TPU foot STL × 4](foot-tpu.stl) · [PCB STEP](../bc-hk1-rev-i.step)
 
-The case measures **79 × 74.4 × 25.2 mm with feet**. The rigid shell is 23.2 mm high. The floor, roof, sides and rear wall are 2 mm thick. The front wall is 1.6 mm thick and sits flush with both connector faces, 2 mm beyond the PCB edge. Two spring clips hold the case closed. Four optional M3 × 12 mm socket-head cap screws pass through the base and board into M3 hex nuts in the lid. Removable TPU feet cover the heads and grip the desk.
+The case measures **79 × 74.4 × 24.7 mm with feet**. The rigid shell is 23.2 mm high. The floor, roof, sides and rear wall are 2 mm thick. The front wall is 1.6 mm thick and sits flush with both connector faces, 2 mm beyond the PCB edge. Two spring clips hold the case closed. Four optional M3 × 12 mm socket-head cap screws pass through the base and board into M3 hex nuts in the lid. Removable TPU feet cover the heads and grip the desk.
 
 ![Assembled case with the Rev I PCB and flush connectors](assembled.png)
 
@@ -22,24 +22,28 @@ Return to the assembled position to use the **Ports** or **Screw heads** cameras
 
 ## Removable feet
 
-Print four copies of [foot-tpu.stl](foot-tpu.stl) in flexible TPU, flat sole down and ring up. Use 0.2 mm layers, solid infill and no supports. Try one foot in the printed base before printing the other three.
+Print four copies of [foot-tpu.stl](foot-tpu.stl) in flexible TPU, flat sole down and ring up. Use 0.15 mm layers, solid infill and no supports. Try one foot in the printed base before printing the other three.
 
-Each foot is 3 mm tall. The ring presses 1 mm into the base, leaving a 2 mm pad below it. The 8.2 mm ring fits an 8 mm socket, so it compresses 0.1 mm per side. Reduce `FootPress` for a looser fit or increase it for a tighter fit. The ring grips the base even if you omit the screws.
+Each 3 mm foot snaps 1.5 mm into the base and stands 1.5 mm proud. The 7.8 mm neck slides into the 8 mm socket. The 8.4 mm lip flexes inward by 0.2 mm per side as it passes through the opening, then expands into an 8.5 mm groove. Both ramps are 45°. The groove runs all the way around, so the feet can go in at any angle and stay in place with or without screws.
+
+![Section through one mounting screw showing the TPU foot in gold and its lip seated in the base groove](foot-section.png)
+
+If the lip is hard to seat or remove, reduce `FootLip` slightly and reprint one foot. Keep the lip larger than `FootSocket` for retention and smaller than `FootGroove` so it can expand. Check that each pad sits flat and resists a light tug.
 
 ![Removable TPU feet pulled away from the screw heads and sockets](feet.png)
 
 ## Printing and assembly
 
 1. Print the base and lid as supplied, in millimetres. The base sits on its bottom and the lid on its exterior top. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Try without supports. The longest bridge is 7.8 mm across each latch window. The base has 0.55 mm hook ledges and 0.8 and 1.45 mm radial shoulders inside the stepped screw recesses.
-2. For screws, use four M3 × 0.5 hex nuts measuring 5.5 mm across the flats and 2.4 mm thick. Slide them from the center of the lid toward the front and rear edges into the 5.9 × 2.8 mm slots. Align the threads with the clearance holes. Keep the nuts in place while closing the case. The screws extend 2.7 mm past the seated nuts.
+2. For screws, use four M3 × 0.5 hex nuts measuring 5.5 mm across the flats and 2.4 mm thick. Slide them from the center of the lid toward the front and rear edges into the 5.9 × 2.8 mm slots. Align the threads with the clearance holes. Keep the nuts in place while closing the case. The screws extend 3 mm past the seated nuts.
 3. Check that solder joints and clipped leads project less than 2 mm under the board. The longest modeled Ethernet and PoE pins project 1.315 mm, leaving 0.685 mm to the floor. Seat the PCB component side up between the guides, with the ports over the thinner front wall. Align all four mounting holes.
-4. Lower the lid straight down over both connectors until both side catches engage. Check that the seam closes without bowing the PCB. If using screws, install them from below and tighten gently in a diagonal sequence. The 2.1 mm deep head recess leaves 1.9 mm of plastic between each head and the PCB.
-5. Press each foot into its socket until the pad sits flat against the base. The 3 mm high screw heads project 0.9 mm below the base and have 0.3 mm clearance inside the feet.
+4. Lower the lid straight down over both connectors until both side catches engage. Check that the seam closes without bowing the PCB. If using screws, install them from below and tighten gently in a diagonal sequence. The 2.4 mm deep head recess leaves 1.6 mm of plastic between each head and the PCB.
+5. Press each foot into its socket until the pad sits flat against the base. The 3 mm high screw heads project 0.6 mm below the base and have 0.3 mm clearance inside the feet.
 6. To open, peel the feet away by their outer rims and remove the screws. Press each catch inward through its rectangular side window just far enough to lift the lid past it.
 
 ![Base with PCB seated and lid turned over to show the posts, light wells and button openings](open.png)
 
-The [tapped-post design](bc-hk1-tapped.sc) and [tapped-post lid STL](lid-tapped.stl) use the same base. For that version only, omit the nuts and tap the 2.5 mm pilots M3 × 0.5 before fitting the electronics. Allow 8.5 mm of usable thread in the 11 mm blind holes.
+The [tapped-post design](bc-hk1-tapped.sc) and [tapped-post lid STL](lid-tapped.stl) use the same base. For that version only, omit the nuts and tap the 2.5 mm pilots M3 × 0.5 before fitting the electronics. Allow 8.8 mm of usable thread in the 11 mm blind holes.
 
 ## Controls and airflow
 
@@ -60,10 +64,11 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 | `Wall`, `Floor`, `Roof` | 2, 2, 2 | Side and rear walls, bottom and top |
 | `Arm`, `Slide`, `Catch` | 1.3, 0.3, 0.55 | Spring thickness, running gap and inward deflection to release |
 | `NutWidth`, `NutHeight`, `NutSeat` | 5.9, 2.8, 5 | Slot width, height and bearing plane above the PCB underside |
-| `BoltBore`, `CapBore`, `CapDepth` | 3.5, 6.4, 2.1 | Shank clearance and head recess diameter and depth |
-| `FootOD`, `FootRise`, `FootPlug` | 10.2, 2, 1 | Pad diameter, exposed height and ring height |
-| `FootSocket`, `FootPress` | 8, 0.1 | Socket diameter and radial interference. Socket depth is `FootPlug + 0.2 mm`. |
-| `FootPocket`, `FootSole` | 6.2, 0.8 | Head pocket diameter and TPU thickness under the pocket |
+| `BoltBore`, `CapBore`, `CapDepth` | 3.5, 6.4, 2.4 | Shank clearance and head recess diameter and depth |
+| `FootOD`, `FootRise`, `FootPlug` | 10.2, 1.5, 1.5 | Pad diameter, exposed height and insertion depth. `FootPlug` defaults to `3 mm - FootRise`. |
+| `FootSocket`, `FootNeck` | 8, 7.8 | Socket and neck diameters. Socket depth is `FootPlug + 0.2 mm`. |
+| `FootLip`, `FootGroove`, `LipCenter` | 8.4, 8.5, 0.9 | Lip and groove diameters and their common center depth from the base exterior |
+| `FootPocket`, `FootSole` | 6.2, 0.6 | Head pocket diameter and TPU thickness under the pocket |
 | `LightBore`, `LightExit` | 3.3, 1.65 | Bore diameters at the LED and just under the bevel. The exit defaults to half the inlet diameter. |
 | `LightLip` | 0.225 | Depth of the 45° bevel. Surface diameter equals `LightExit + 2 * LightLip`. |
 | `ButtonDia` | 1.8 | Rear probe opening width |
@@ -72,4 +77,4 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 
 Keep `Front` at 2 for this board. Changing the floor, lead clearance, cap recess or PCB thickness changes screw engagement. The mounting pattern is 62 × 62 mm. Export `Base`, `Lid` and one `H1 TPU foot` separately using their saved print faces.
 
-SolidCraft found only the four intended press fits between the TPU rings and base. The check skips pairs within the PCB itself. One USB-C body imported as an open surface, so its port fit was checked against the [GLB](../bc-hk1-rev-i.glb) as well. The STL meshes are closed. These are digital checks. Confirm foot retention, nut fit, latch action, plug fit, LED visibility and operating temperatures on a physical print.
+SolidCraft found no interference with the feet seated. The check skips pairs within the PCB itself and does not simulate TPU flex during insertion. One USB-C body imported as an open surface, so its port fit was checked against the [GLB](../bc-hk1-rev-i.glb) as well. The STL meshes are closed. These are digital checks. Confirm foot retention, nut fit, latch action, plug fit, LED visibility and operating temperatures on a physical print.
