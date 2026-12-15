@@ -2,7 +2,7 @@
 
 [SolidCraft assembly](bc-hk1.sc) · [Base STL](base.stl) · [Nut-slot lid STL](lid.stl) · [TPU foot STL × 4](foot-tpu.stl) · [PCB STEP](../bc-hk1-rev-i.step)
 
-The case measures **79 × 74.4 × 24.7 mm with feet**. The rigid shell is 23.2 mm high. The floor, roof, sides and rear wall are 2 mm thick. The front wall is 1.6 mm thick and sits flush with both connector faces, 2 mm beyond the PCB edge. Two spring clips hold the case closed. Four optional M3 × 12 mm socket-head cap screws pass through the base and board into M3 hex nuts in the lid. Removable TPU feet cover the heads and grip the desk.
+The case measures **79 × 74.4 × 24.7 mm with feet**. The rigid shell is 23.2 mm high. The floor, roof, sides and rear wall are 2 mm thick. The front wall is 1.6 mm thick and sits flush with both connector faces, 2 mm beyond the PCB edge. Two internal spring clips hold the case closed. Both side walls are continuous. Four optional M3 × 12 mm socket-head cap screws pass through the base and board into M3 hex nuts in the lid. Removable TPU feet cover the heads and grip the desk.
 
 ![Assembled case with the Rev I PCB and flush connectors](assembled.png)
 
@@ -20,6 +20,14 @@ Return to the assembled position to use the **Ports** or **Screw heads** cameras
 
 <img src="exploded.png" width="400" alt="Exploded view of the lid, four nuts, populated board, base, four socket-head screws and TPU feet">
 
+## Concealed lid snaps
+
+A spring on each side of the base engages a blind pocket inside the lid. Each spring is 4.4 mm wide and 9.6 mm tall from the inside floor. The two 45° ramps let the clip flex inward as the lid moves on or off. The pockets are 0.6 mm deep, leaving 1.4 mm of solid material on the outside. There are no latch openings.
+
+To inspect the fit in SolidCraft, return to the assembled position, show the **Internal snaps** section and apply the **Snap detail** camera. Turn the section off with Esc.
+
+<img src="latch-section.png" width="380" alt="Section through the spring and blind pocket, showing the continuous outer wall">
+
 ## Removable feet
 
 Print four copies of [foot-tpu.stl](foot-tpu.stl) in flexible TPU, flat sole down and ring up. Use 0.15 mm layers, solid infill and no supports. Try one foot in the printed base before printing the other three.
@@ -34,12 +42,12 @@ If the lip is hard to seat or remove, reduce `FootLip` slightly and reprint one 
 
 ## Printing and assembly
 
-1. Print the base and lid as supplied, in millimetres. The base sits on its bottom and the lid on its exterior top. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Try without supports. The longest bridge is 7.8 mm across each latch window. The base has 0.55 mm hook ledges and 0.8 and 1.45 mm radial shoulders inside the stepped screw recesses.
+1. Print the base and lid as supplied, in millimetres. The base sits on its bottom and the lid on its exterior top. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Try without supports. The blind pockets have 0.6 mm ledges. The stepped screw recesses have 0.8 and 1.45 mm radial shoulders. Try closing and reopening the empty shell before installing the electronics.
 2. For screws, use four M3 × 0.5 hex nuts measuring 5.5 mm across the flats and 2.4 mm thick. Slide them from the center of the lid toward the front and rear edges into the 5.9 × 2.8 mm slots. Align the threads with the clearance holes. Keep the nuts in place while closing the case. The screws extend 3 mm past the seated nuts.
 3. Check that solder joints and clipped leads project less than 2 mm under the board. The longest modeled Ethernet and PoE pins project 1.315 mm, leaving 0.685 mm to the floor. Seat the PCB component side up between the guides, with the ports over the thinner front wall. Align all four mounting holes.
 4. Lower the lid straight down over both connectors until both side catches engage. Check that the seam closes without bowing the PCB. If using screws, install them from below and tighten gently in a diagonal sequence. The 2.4 mm deep head recess leaves 1.6 mm of plastic between each head and the PCB.
 5. Press each foot into its socket until the pad sits flat against the base. The 3 mm high screw heads project 0.6 mm below the base and have 0.3 mm clearance inside the feet.
-6. To open, peel the feet away by their outer rims and remove the screws. Press each catch inward through its rectangular side window just far enough to lift the lid past it.
+6. To open, peel the feet away by their outer rims and remove the screws. Hold the base by its lower edges and pull the lid straight up. If needed, start one side with a thin plastic pick at the middle of the existing seam, then ease the other side up. Keep the pick shallow and the lid level to clear both connectors.
 
 ![Base with PCB seated and lid turned over to show the posts, light wells and button openings](open.png)
 
@@ -62,7 +70,9 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 | `PCB`, `LeadRoom` | 1.6, 2 | Board thickness and space below it |
 | `Front`, `EdgeGap`, `PortGap` | 2, 0.4, 0.45 | Connector projection, board clearance and opening clearance per side |
 | `Wall`, `Floor`, `Roof` | 2, 2, 2 | Side and rear walls, bottom and top |
-| `Arm`, `Slide`, `Catch` | 1.3, 0.3, 0.55 | Spring thickness, running gap and inward deflection to release |
+| `Arm`, `Slide`, `Catch` | 1.2, 0.4, 0.35 | Spring thickness, running gap and nominal inward travel |
+| `ClipWidth`, `ClipY`, `LatchZ` | 4.4, 35, 6.7 | Spring width, position along each side and snap center height above the PCB underside |
+| `LatchDepth`, `LatchPlay` | 0.6, 0.2 | Blind pocket depth and vertical clearance on each side of the ramp at the wall |
 | `NutWidth`, `NutHeight`, `NutSeat` | 5.9, 2.8, 5 | Slot width, height and bearing plane above the PCB underside |
 | `BoltBore`, `CapBore`, `CapDepth` | 3.5, 6.4, 2.4 | Shank clearance and head recess diameter and depth |
 | `FootOD`, `FootRise`, `FootPlug` | 10.2, 1.5, 1.5 | Pad diameter, exposed height and insertion depth. `FootPlug` defaults to `3 mm - FootRise`. |
@@ -77,4 +87,4 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 
 Keep `Front` at 2 for this board. Changing the floor, lead clearance, cap recess or PCB thickness changes screw engagement. The mounting pattern is 62 × 62 mm. Export `Base`, `Lid` and one `H1 TPU foot` separately using their saved print faces.
 
-SolidCraft found no interference with the feet seated. The check skips pairs within the PCB itself and does not simulate TPU flex during insertion. One USB-C body imported as an open surface, so its port fit was checked against the [GLB](../bc-hk1-rev-i.glb) as well. The STL meshes are closed. These are digital checks. Confirm foot retention, nut fit, latch action, plug fit, LED visibility and operating temperatures on a physical print.
+SolidCraft found no interference with the lid and feet seated. The check skips pairs within the PCB itself and does not simulate spring or TPU flex. One USB-C body imported as an open surface, so its port fit was checked against the [GLB](../bc-hk1-rev-i.glb) as well. The STL meshes are closed. These are digital checks. Confirm foot retention, nut fit, latch action, plug fit, LED visibility and operating temperatures on a physical print.
