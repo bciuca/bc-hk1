@@ -2,9 +2,9 @@
 
 [SolidCraft assembly](bc-hk1.sc) · [Base STL](base.stl) · [Nut-slot lid STL](lid.stl) · [TPU foot STL × 4](foot-tpu.stl) · [PCB STEP](../bc-hk1-rev-i.step)
 
-The case measures **79 × 79 × 24.7 mm with feet**. Print the base and lid as a matched pair. The rigid shell is 23.2 mm high. Its floor, roof, side and rear panels are 2 mm thick. The 1.6 mm front wall sits flush with both connector faces, 2 mm beyond the PCB edge. The extra depth is behind the board.
+The case measures **74 × 74 × 24.7 mm with feet**. The rigid shell is 23.2 mm high. It follows the Rev B footprint with 6 mm corner radii and 1.6 mm walls. The 70 mm square PCB sits 0.4 mm from each inner wall, with local stops at the sides. Both connector faces sit flush with the front. The floor and roof are 2 mm thick.
 
-Four catches on the base lip engage the lid. Four optional M3 × 12 mm socket-head cap screws pass through the base and board into hex nuts in the lid. Removable TPU feet cover the heads and grip the desk.
+Print the base and lid as a matched pair. Four concealed catches in the seam hold the lid on. Four optional M3 × 12 mm socket-head cap screws pass through the base and board into hex nuts in the lid. Removable TPU feet cover the heads and grip the desk.
 
 ![Assembled case with the Rev I PCB and flush connectors](assembled.png)
 
@@ -24,17 +24,17 @@ Return to the assembled position to use the **Ports** or **Screw heads** cameras
 
 ## Lip and concealed snaps
 
-A 3.4 mm high lip runs along both sides and across the rear, with breaks for the two button probes. The side rails fit between the lid’s corner bosses. Their ends limit front-to-back movement, while the long faces limit sideways movement. The nominal clearance is 0.15 mm per side and at each end. The bosses join both adjacent walls, with the nut slots open toward the center.
+The base lip rises 2.9 mm into the lid along all four walls, with breaks for the ports, button probes and corner bosses. The 0.75 mm thick lip fits into a 0.9 mm recess. The nominal clearance is 0.15 mm per side and at each end, with 0.2 mm above the lip. Each lid boss joins both adjacent walls. The nut slots face inward.
 
-Two 10 mm wide catches on each side are part of the lip. The lid walls flex over the ramps and settle into the closed position. The four blind pockets leave 1.4 mm of solid outer wall. The lip and catches have no freestanding arms or exterior release holes.
+Two 7 mm wide ridges on each side of the lid engage blind grooves in the base lip. Each ridge has 45° ramps and engages by 0.25 mm. The PCB ledges reinforce the lip behind the grooves. The outside of the lid stays continuous over each catch, with no freestanding arms or release holes.
 
-<img src="inside.png" width="480" alt="Base with side and rear lips and four integral catches"> <img src="latch-section.png" width="340" alt="Section through an integral catch and the lid pocket">
+<img src="inside.png" width="480" alt="Base with perimeter lip and recessed catches"> <img src="latch-section.png" width="340" alt="Section through the lid ridge and the groove in the base lip">
 
 Show the **Internal snaps** section and apply the **Snap detail** camera in SolidCraft. Turn the section off with Esc. For a tighter or looser locating fit, decrease or increase `LipFit`. Adjust `Catch` separately to change how far the lid must flex. Re-export both parts when changing the fit.
 
 ## Wall-mounted PCB retainers
 
-With the ports facing you, the left ledges have extra clearance so the board can slide underneath. The right ledges capture the opposite edge. A low step on the left locates the seated PCB. Two stops behind the board limit rearward travel. The four ledges are fixed to the base walls and overlap the board by 0.4 mm. **Do not press the PCB straight down through the ledges or pry them outward.**
+Four 9 mm wide ledges grow directly from the base lip. With the ports facing you, the left ledges overlap the board by 0.35 mm and the right ones by 0.2 mm. The additional height under the left ledges lets you tilt the PCB into place. A low step on the left and stops on the right center the seated PCB. **Do not press the PCB straight down through the ledges or pry them outward.**
 
 <img src="pcb-tab.png" width="430" alt="Right rear ledge over the seated PCB"> <img src="pcb-tab-section.png" width="355" alt="Left loading ledge and low locating step in section">
 
@@ -54,10 +54,10 @@ If the lip is hard to seat or remove, reduce `FootLip` slightly and reprint one 
 
 ## Printing and assembly
 
-1. Print the base and lid as supplied, in millimetres. The base sits on its bottom and the lid on its exterior top. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Try without supports. The blind pockets have 0.6 mm ledges. The stepped screw recesses have 0.8 and 1.45 mm radial shoulders. Try closing and reopening the empty shell before installing the electronics.
+1. Print the base and lid as supplied, in millimetres. The base sits on its bottom and the lid on its exterior top. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Use variable line widths and inspect the sliced rim for continuous paths along the 0.7 mm lid edge and 0.75 mm base lip. Try without supports. The blind grooves are 0.45 mm deep. The stepped screw recesses have 0.8 and 1.45 mm radial shoulders. Try closing and reopening the empty shell before installing the electronics.
 2. For screws, use four M3 × 0.5 hex nuts measuring 5.5 mm across the flats and 2.4 mm thick. Slide them from the center of the lid toward the front and rear edges into the 5.9 × 2.8 mm slots. Align the threads with the clearance holes. Keep the nuts in place while closing the case. The screws extend 3 mm past the seated nuts.
 3. Check that solder joints and leads project less than 2 mm below the PCB. The longest modeled Ethernet and PoE pins project 1.315 mm, leaving 0.685 mm to the floor.
-4. Face the ports toward you and keep the components up. Tilt the board with the right edge about 5–6 mm higher. Slide the left edge under both left ledges, above the small locating step. Shift the board about 0.65 mm left of the mounting hole centers.
+4. Face the ports toward you and keep the components up. Tilt the board with the right edge about 4 mm higher. Slide the left edge under both left ledges, above the small locating step. Shift the board about 0.26 mm left of the mounting hole centers.
 5. Lower the right edge past the right ledges onto its posts. Keep the left edge just above the step. Slide the board right under the two right ledges, then lower the left edge inside the step. Confirm all four holes line up and the board sits flat.
 6. Guide the lid straight down over both connectors. Press along each side at the catches until the seam seats evenly. If using screws, tighten gently in a diagonal sequence. The 2.4 mm deep recess leaves 1.6 mm of plastic between each head and the PCB.
 7. Press each foot into its socket until the pad sits flat against the base. The 3 mm high screw heads project 0.6 mm below the base and have 0.3 mm clearance inside the feet.
@@ -74,7 +74,7 @@ With the ports facing you, the three top light wells run left to right from D3 (
 
 Look straight down to see the LEDs. The nut-slot lid includes a 0.6 mm extension around each LED and a rib between the wells. The tapped lid retains the original 0.2 mm clearance above the LED tops. Check the clearance on the first print before tightening the screws. Increase `LEDGap` if the wells touch the board components.
 
-The rear wall has two 1.8 mm wide arched openings. Allow about 8 mm of straight probe reach to the switches. **Learn** is nearer the center and **Factory Reset** is nearer the corner. The six 12 × 1.8 mm roof slots sit over the PoE module. The lid covers the Qwiic sockets and debug headers.
+The rear wall has two 1.8 mm wide arched openings. Allow about 3 mm of straight probe reach to the switches. **Learn** is nearer the center and **Factory Reset** is nearer the corner. The six 12 × 1.8 mm roof slots sit over the PoE module. The lid covers the Qwiic sockets and debug headers.
 
 ## Editing and fit checks
 
@@ -84,13 +84,14 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 | --- | --- | --- |
 | `PCB`, `LeadRoom` | 1.6, 2 | Board thickness and space below it |
 | `Front`, `EdgeGap`, `PortGap` | 2, 0.4, 0.45 | Connector projection, board clearance and opening clearance per side |
-| `Wall`, `Floor`, `Roof` | 2, 2, 2 | Side and rear walls, bottom and top |
-| `LipRise`, `LipReach`, `LipFit` | 3.4, 1.45, 0.15 | Lip height, inward reach from the inner wall and clearance per side |
-| `Catch`, `CatchWidth`, `CatchY` | 0.38, 10, 24 | Engagement, catch width and distance from the nearer PCB end |
-| `Pocket`, `CatchPlay` | 0.6, 0.05 | Pocket depth and nominal vertical clearance at each ramp |
-| `TabInset`, `TabWidth`, `TabLip` | 13, 5, 0.4 | Retainer center distance from the nearer PCB end, width and overlap |
-| `TabGap`, `TabStop`, `BackGap` | 0.2, 0.45, 0.25 | Side clearance, left locating step height and rear PCB clearance |
-| `LoadGap`, `TabPlay` | 0.85, 0.22 | Vertical clearance above the left and right PCB edges |
+| `Wall`, `Floor`, `Roof` | 1.6, 2, 2 | Side and rear walls, bottom and top |
+| `Corner`, `SideSpace` | 6, 0.4 | Outside radius and side clearance. `SideSpace` follows `EdgeGap`. |
+| `LipRise`, `LipReach`, `LipFit` | 2.9, 0.75, 0.15 | Overlap height, base lip thickness and clearance per side |
+| `Catch`, `CatchWidth`, `CatchY` | 0.25, 7, 17.5 | Engagement, ridge width and distance of each ridge and ledge from the nearer PCB end |
+| `Pocket`, `CatchPlay` | 0.45, 0.08 | Groove depth and nominal vertical clearance at each ramp |
+| `TabWidth`, `LoadLip`, `TabLip` | 9, 0.35, 0.2 | Ledge width, left overlap and right overlap |
+| `TabGap`, `TabStop` | 0.12, 0.2 | Lateral clearance at the board stops and height of the left step |
+| `LoadGap`, `TabPlay` | 0.5, 0.22 | Vertical clearance above the left and right PCB edges |
 | `NutWidth`, `NutHeight`, `NutSeat` | 5.9, 2.8, 5 | Slot width, height and bearing plane above the PCB underside |
 | `BoltBore`, `CapBore`, `CapDepth` | 3.5, 6.4, 2.4 | Shank clearance and head recess diameter and depth |
 | `FootOD`, `FootRise`, `FootPlug` | 10.2, 1.5, 1.5 | Pad diameter, exposed height and insertion depth. `FootPlug` defaults to `3 mm - FootRise`. |
@@ -105,4 +106,4 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 
 Keep `Front` at 2 for this board. Changing the floor, lead clearance, cap recess or PCB thickness changes screw engagement. The mounting pattern is 62 × 62 mm. Export `Base`, `Lid` and one `H1 TPU foot` separately using their saved print faces.
 
-SolidCraft found no interference with the lid and feet seated. The board cleared the base at 11 sampled insertion positions. The check skips pairs within the PCB itself and does not simulate wall or TPU flex. One USB-C body imported as an open surface, so its port fit was checked against the [GLB](../bc-hk1-rev-i.glb) as well. The STL meshes are closed. These are digital checks. Confirm foot retention, nut fit, latch action, plug fit, LED visibility and operating temperatures on a physical print.
+SolidCraft found no interference with the lid and feet seated. The board cleared the base at 16 sampled insertion positions. The check skips pairs within the PCB itself and does not simulate wall or TPU flex. One USB-C body imported as an open surface, so its port fit was checked against the [GLB](../bc-hk1-rev-i.glb) as well. The STL meshes are closed. These are digital checks. Confirm foot retention, nut fit, latch action, plug fit, LED visibility and operating temperatures on a physical print.
