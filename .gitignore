@@ -8,6 +8,9 @@ _autosave-*
 ~*.lck
 fp-info-cache
 
+# SolidCraft previous-save copies
+/hardware/3d/enclosure/*.sc.bak
+
 # macOS Finder metadata
 .DS_Store
 

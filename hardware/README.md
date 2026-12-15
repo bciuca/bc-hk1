@@ -4,6 +4,8 @@
 
 ## Enclosure and connections
 
+The [Rev I snap-fit enclosure](3d/enclosure/README.md) includes the editable SolidCraft design, two print-oriented STLs and assembly instructions. The lid covers J7 and J8.
+
 J7 and J8 accept standard four-wire Qwiic cables from above the component side. The sockets are 12.00 mm apart, with both keys facing the same way. Looking down with USB-C at the bottom, the footprint centers are shown below. Coordinates are millimetres from the lower-left board datum.
 
 | Socket | X | Y | Nominal unmated height above PCB |
