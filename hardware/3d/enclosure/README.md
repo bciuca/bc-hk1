@@ -33,7 +33,9 @@ The [tapped-post design](bc-hk1-tapped.sc) and [tapped-post lid STL](lid-tapped.
 
 ## Controls and airflow
 
-With the ports facing you, the three top light wells run left to right from D3 (green) to D4 (blue) to D5 (yellow). Look straight down through the 3.3 mm bores. The wells end 0.2 mm above the modeled LED tops. They isolate the lights and limit off-axis visibility. Check the clearance on the first print before tightening the screws. Increase `LEDGap` if the wells touch the board components.
+With the ports facing you, the three top light wells run left to right from D3 (green) to D4 (blue) to D5 (yellow). Each bore tapers from 3.3 mm at the LED to 1.65 mm just below the roof surface. A 0.225 mm bevel gives a 2.1 mm opening at the surface. The outer walls follow the taper to maintain 1.2 mm of material around each bore.
+
+Look straight down to see the LEDs. The wells end 0.2 mm above the modeled LED tops. Check the clearance on the first print before tightening the screws. Increase `LEDGap` if the wells touch the board components.
 
 The rear wall has two 1.8 mm wide arched probe openings. **Learn** is nearer the center and **Factory Reset** is nearer the corner. The six 12 × 1.8 mm roof slots sit over the PoE module. The lid covers the Qwiic sockets and debug headers.
 
@@ -49,7 +51,9 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 | `Arm`, `Slide`, `Catch` | 1.3, 0.3, 0.55 | Spring thickness, running gap and inward deflection to release |
 | `NutWidth`, `NutHeight`, `NutSeat` | 5.9, 2.8, 5 | Slot width, height and bearing plane above the PCB underside |
 | `BoltBore`, `CapBore`, `CapDepth` | 3.5, 6.4, 3.3 | Shank clearance and head recess diameter and depth |
-| `LightBore`, `ButtonDia` | 3.3, 1.8 | LED and probe openings |
+| `LightBore`, `LightExit` | 3.3, 1.65 | Bore diameters at the LED and just under the bevel. The exit defaults to half the inlet diameter. |
+| `LightLip` | 0.225 | Depth of the 45° bevel. Surface diameter equals `LightExit + 2 * LightLip`. |
+| `ButtonDia` | 1.8 | Rear probe opening width |
 | `LEDGap` | 0.2 | Gap above the LED package tops, modeled at 1.185 mm above the PCB |
 | `VentWidth`, `VentPitch` | 1.8, 3.5 | Slot width and center spacing |
 
