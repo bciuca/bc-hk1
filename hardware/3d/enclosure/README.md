@@ -8,7 +8,7 @@ The case measures **79 × 74.4 × 24.7 mm with feet**. The rigid shell is 23.2 m
 
 ## Viewing the assembly
 
-Open [bc-hk1.sc](bc-hk1.sc) in SolidCraft. The populated Rev I board is embedded as one component. The lid, base, four screws, four nuts and four feet are separate components. Toggle the lid's visibility to see the board in place. The fasteners use cosmetic threads.
+Open [bc-hk1.sc](bc-hk1.sc) in SolidCraft. The populated Rev I board is embedded as one component. The lid, base, four screws, four nuts and four feet are separate components. The assembly opens with just the base and board visible. Show the hidden components in the Browser to see the whole case before using the exploded views. The fasteners use cosmetic threads.
 
 | Exploded view | Saved camera | What it shows |
 | --- | --- | --- |
@@ -19,6 +19,14 @@ Open [bc-hk1.sc](bc-hk1.sc) in SolidCraft. The populated Rev I board is embedded
 Return to the assembled position to use the **Ports** or **Screw heads** cameras.
 
 <img src="exploded.png" width="400" alt="Exploded view of the lid, four nuts, populated board, base, four socket-head screws and TPU feet">
+
+## PCB retaining tabs
+
+Two tabs on each side of the base hold the board independently of the lid and screws. Each lip reaches 0.3 mm over the edge of the PCB, with 0.2 mm of clearance above a 1.6 mm board. Each spring sits in a shallow recess that leaves 1.2 mm of plastic beneath it.
+
+<img src="pcb-tab.png" width="440" alt="Front left retaining tab over the edge of the seated PCB"> <img src="pcb-tab-section.png" width="350" alt="Cross-section through the rear left tab showing its lip just above the PCB">
+
+To see the fit in SolidCraft, show the **PCB tabs** section and apply the **PCB tab detail** camera. For easier insertion, reduce `TabLip` slightly. Increase `TabPlay` if the lips press on the seated board.
 
 ## Concealed lid snaps
 
@@ -44,10 +52,11 @@ If the lip is hard to seat or remove, reduce `FootLip` slightly and reprint one 
 
 1. Print the base and lid as supplied, in millimetres. The base sits on its bottom and the lid on its exterior top. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Try without supports. The blind pockets have 0.6 mm ledges. The stepped screw recesses have 0.8 and 1.45 mm radial shoulders. Try closing and reopening the empty shell before installing the electronics.
 2. For screws, use four M3 × 0.5 hex nuts measuring 5.5 mm across the flats and 2.4 mm thick. Slide them from the center of the lid toward the front and rear edges into the 5.9 × 2.8 mm slots. Align the threads with the clearance holes. Keep the nuts in place while closing the case. The screws extend 3 mm past the seated nuts.
-3. Check that solder joints and clipped leads project less than 2 mm under the board. The longest modeled Ethernet and PoE pins project 1.315 mm, leaving 0.685 mm to the floor. Seat the PCB component side up between the guides, with the ports over the thinner front wall. Align all four mounting holes.
+3. Check that solder joints and clipped leads project less than 2 mm under the board. The longest modeled Ethernet and PoE pins project 1.315 mm, leaving 0.685 mm to the floor. Lower the PCB component side up, with the ports over the thinner front wall. Align the four mounting holes and press evenly on the bare PCB edges near the tabs until all four lips snap over the board. Check that the board sits flat on its posts.
 4. Lower the lid straight down over both connectors until both side catches engage. Check that the seam closes without bowing the PCB. If using screws, install them from below and tighten gently in a diagonal sequence. The 2.4 mm deep head recess leaves 1.6 mm of plastic between each head and the PCB.
 5. Press each foot into its socket until the pad sits flat against the base. The 3 mm high screw heads project 0.6 mm below the base and have 0.3 mm clearance inside the feet.
 6. To open, peel the feet away by their outer rims and remove the screws. Hold the base by its lower edges and pull the lid straight up. If needed, start one side with a thin plastic pick at the middle of the existing seam, then ease the other side up. Keep the pick shallow and the lid level to clear both connectors.
+7. To remove the board, ease the two short tabs on one side toward the wall with a plastic pick. Raise that board edge just past the lips, then free the opposite side. Avoid pulling on the connectors.
 
 ![Base with PCB seated and lid turned over to show the posts, light wells and button openings](open.png)
 
@@ -70,6 +79,9 @@ The origin is the lower-left board datum with the nominal PCB underside at Z = 0
 | `PCB`, `LeadRoom` | 1.6, 2 | Board thickness and space below it |
 | `Front`, `EdgeGap`, `PortGap` | 2, 0.4, 0.45 | Connector projection, board clearance and opening clearance per side |
 | `Wall`, `Floor`, `Roof` | 2, 2, 2 | Side and rear walls, bottom and top |
+| `TabInset`, `TabWidth`, `TabArm` | 12, 3.2, 0.85 | PCB tab center distance from the nearest front or rear board edge, tab width and spring thickness |
+| `TabGap`, `TabLip`, `TabPlay` | 0.25, 0.3, 0.2 | Side clearance, overlap onto the PCB and vertical clearance above it |
+| `TabRelief` | 0.8 | Recess depth below the inside floor at the tab root |
 | `Arm`, `Slide`, `Catch` | 1.2, 0.4, 0.35 | Spring thickness, running gap and nominal inward travel |
 | `ClipWidth`, `ClipY`, `LatchZ` | 4.4, 35, 6.7 | Spring width, position along each side and snap center height above the PCB underside |
 | `LatchDepth`, `LatchPlay` | 0.6, 0.2 | Blind pocket depth and vertical clearance on each side of the ramp at the wall |
